@@ -3,6 +3,11 @@
 Syntax highlighting and a section outline for WarpX input decks (the AMReX
 ParmParse `prefix.name = value` format), as a Zed extension.
 
+<img src="https://github.com/user-attachments/assets/254f7973-cef3-4827-a92d-743f7253b965"
+     alt="Image description" 
+     width="600">
+
+
 ## Install
 
 1. Clone this repository somewhere it can stay; Zed loads the extension from there:
