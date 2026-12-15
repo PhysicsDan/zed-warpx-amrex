@@ -60,6 +60,44 @@ mentioning `warpx`.
   with the parameters defined under it nested inside.
 - Comment toggling (Cmd-/), bracket matching and auto-closing.
 
+## Lining up the `=` (formatter)
+
+`formatter/warpx_fmt.py` lines up the `=` signs in each block of definitions
+(definitions between blank lines; comment lines inside a block don't end it):
+
+```
+algo.evolve_scheme               = semi_implicit_em
+implicit_evolve.nonlinear_solver = picard
+picard.verbose                   = 0
+```
+
+It only changes the blanks before `=` (and trailing blanks); the spacing after
+`=` is kept, and the continuation lines of a multi-line expression move with
+their `=`. It needs only `python3`.
+
+To use it in Zed, add this to your settings (Cmd-,), with the path to your clone:
+
+```json
+"languages": {
+  "WarpX": {
+    "formatter": {
+      "external": {
+        "command": "/Users/you/zed/zed-warpx-amrex/formatter/warpx_fmt.py"
+      }
+    },
+    "format_on_save": "on"
+  }
+}
+```
+
+With `"format_on_save": "on"`, every save of a WarpX file lines them up. With
+`"off"`, nothing changes on save and you run **editor: format** from the command
+palette when you want it. Other file types are not affected.
+
+From a terminal: `warpx_fmt.py -i deck.input` rewrites files in place,
+`warpx_fmt.py --check deck.input` only reports which files would change, and
+`warpx_fmt.py < deck > formatted` reads stdin and writes stdout.
+
 ## Changing colours
 
 Colours come from your theme. To override one, add `theme_overrides` to your
@@ -100,6 +138,7 @@ Zed's Extensions page.
   (highlights, outline, brackets, ...).
 - `tree-sitter-warpx/`: the grammar (`grammar.js`, `src/scanner.c`, generated
   `src/parser.c`) with its tests (`tree-sitter test`).
+- `formatter/warpx_fmt.py`: the `=` aligner.
 - `grammars/`: Zed's build folder (created on install, not committed).
 
 To change the grammar: edit `tree-sitter-warpx/grammar.js` or `src/scanner.c`,
